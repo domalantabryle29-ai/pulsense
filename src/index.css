@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@theme {
+  --color-brand: #F45808;
+  --color-brand-dark: #C2410C;
+  --color-ink: #202024;
+  --color-cream: #FBF9F5;
+  --color-sage: #346645;
+  --font-landing: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
