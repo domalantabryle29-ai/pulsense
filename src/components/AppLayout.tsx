@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
-import { Activity, Users, Bell, FileText, Cpu, LogOut } from 'lucide-react'
+import { Activity, Bell, Cpu, FileText, LogOut, Users } from 'lucide-react'
 
 const navItems = [
   { to: '/dashboard', label: 'Live monitoring', icon: Activity, ready: true },
@@ -10,21 +10,23 @@ const navItems = [
   { to: '/devices', label: 'Devices', icon: Cpu, ready: false },
 ]
 
+const focusOnDark = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+
 export default function AppLayout({ children }: { children: ReactNode }) {
   const navigate = useNavigate()
 
   return (
-    <div className="flex min-h-screen bg-slate-100 text-slate-900">
+    <div className="font-landing flex min-h-screen bg-cream text-ink">
       {/* Sidebar (hidden on small screens) */}
-      <aside className="hidden w-64 shrink-0 flex-col bg-ink p-4 md:flex">
+      <aside className="hidden w-64 shrink-0 flex-col bg-ink p-4 md:sticky md:top-0 md:flex md:h-screen md:self-start">
         <div className="rounded-xl bg-white p-3">
           <img src="/bridges-logo.png" alt="Bridges of Hope Bulacan logo" className="h-16 w-full object-contain" />
         </div>
         <div className="mt-5 px-1">
-          <div className="text-xl font-bold text-white">
+          <div className="text-xl font-extrabold text-white">
             Pul<span className="text-brand">Sense</span>
           </div>
-          <div className="text-xs text-slate-300">Vital signs and stress monitoring</div>
+          <div className="text-xs text-stone-300">Vital signs and stress monitoring</div>
         </div>
 
         <nav aria-label="Main" className="mt-6 flex flex-1 flex-col gap-1">
@@ -34,33 +36,33 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 key={to}
                 to={to}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium ${
-                    isActive ? 'bg-brand-dark text-white' : 'text-slate-200 hover:bg-white/10'
+                  `flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold ${focusOnDark} ${
+                    isActive ? 'bg-brand-dark text-white' : 'text-stone-200 hover:bg-white/10'
                   }`
                 }
               >
-                <Icon size={18} /> {label}
+                <Icon size={18} aria-hidden="true" /> {label}
               </NavLink>
             ) : (
               <span
                 key={to}
-                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-400"
+                className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-stone-400"
               >
-                <Icon size={18} /> {label}
-                <span className="ml-auto rounded bg-white/10 px-1.5 py-0.5 text-[10px]">Soon</span>
+                <Icon size={18} aria-hidden="true" /> {label}
+                <span className="ml-auto rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-stone-300">Soon</span>
               </span>
             ),
           )}
         </nav>
 
         <div className="border-t border-white/10 pt-4">
-          <div className="text-xs text-slate-300">Signed in as</div>
-          <div className="text-sm font-semibold text-white">[Nurse name]</div>
+          <div className="text-xs text-stone-300">Signed in as</div>
+          <div className="text-sm font-bold text-white">[Nurse name]</div>
           <button
             onClick={() => navigate('/login')}
-            className="mt-3 flex items-center gap-2 text-sm text-slate-200 hover:text-white"
+            className={`mt-3 flex min-h-11 items-center gap-2 rounded-lg px-1 text-sm text-stone-200 hover:text-white ${focusOnDark}`}
           >
-            <LogOut size={16} /> Sign out
+            <LogOut size={16} aria-hidden="true" /> Sign out
           </button>
         </div>
       </aside>
@@ -68,14 +70,17 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top bar (small screens only) */}
         <header className="flex items-center justify-between bg-ink px-4 py-3 md:hidden">
-          <div className="text-lg font-bold text-white">
+          <div className="text-lg font-extrabold text-white">
             Pul<span className="text-brand">Sense</span>
           </div>
-          <button onClick={() => navigate('/login')} className="flex items-center gap-1 text-sm text-slate-200">
-            <LogOut size={16} /> Sign out
+          <button
+            onClick={() => navigate('/login')}
+            className={`flex min-h-11 items-center gap-1 text-sm text-stone-200 ${focusOnDark}`}
+          >
+            <LogOut size={16} aria-hidden="true" /> Sign out
           </button>
         </header>
-        <main className="flex-1 p-4 md:p-8">{children}</main>
+        <main className="flex-1 p-4 md:p-6 xl:p-8">{children}</main>
       </div>
     </div>
   )

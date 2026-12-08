@@ -9,7 +9,7 @@ const styles: Record<StressLevel, { label: string; icon: string; className: stri
 export default function StressBadge({ level }: { level: StressLevel }) {
   const s = styles[level]
   return (
-    <span className={`rounded-full px-3 py-1 text-sm font-semibold ${s.className}`}>
+    <span className={`inline-block whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold ${s.className}`}>
       {s.icon} {s.label}
     </span>
   )

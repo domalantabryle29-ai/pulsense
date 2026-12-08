@@ -56,13 +56,13 @@ export function subscribeToPatients(callback: (patients: Patient[]) => void) {
   })
 }
 
-// Calls back with a patient's saved readings, oldest first
-export function subscribeToHistory(patientId: string, callback: (points: HistoryPoint[]) => void) {
-  const q = query(
-    collection(db, 'patients', patientId, 'readings'),
-    orderBy('timestamp', 'desc'),
-    limit(HISTORY_LIMIT),
-  )
+// Calls back with a patient's most recent saved readings, oldest first
+export function subscribeToHistory(
+  patientId: string,
+  callback: (points: HistoryPoint[]) => void,
+  max: number = HISTORY_LIMIT,
+) {
+  const q = query(collection(db, 'patients', patientId, 'readings'), orderBy('timestamp', 'desc'), limit(max))
   return onSnapshot(q, (snapshot) => {
     const points = snapshot.docs
       .filter((d) => d.data().timestamp)
